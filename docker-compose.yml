@@ -1,0 +1,69 @@
+# Can be used with both Docker Compose and Podman Compose
+# For Podman: podman-compose up -d
+# For Docker: docker-compose up -d
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: food-delivery-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: food_delivery
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    networks:
+      - food-delivery-network
+
+  mongodb:
+    image: mongo:7
+    container_name: food-delivery-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo
+      MONGO_INITDB_ROOT_PASSWORD: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - food-delivery-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: food-delivery-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - food-delivery-network
+
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: food-delivery-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - food-delivery-network
+
+  zipkin:
+    image: openzipkin/zipkin
+    container_name: food-delivery-zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - food-delivery-network
+
+volumes:
+  postgres_data:
+  mongo_data:
+
+networks:
+  food-delivery-network:
+    driver: bridge

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  customer-frontend:
+    build:
+      context: ./customer-frontend
+      dockerfile: Dockerfile
+    container_name: food-delivery-customer-frontend
+    ports:
+      - "3000:80"
+    networks:
+      - food-delivery-network
+    restart: unless-stopped
+
+  admin-frontend:
+    build:
+      context: ./admin-frontend
+      dockerfile: Dockerfile
+    container_name: food-delivery-admin-frontend
+    ports:
+      - "3001:80"
+    networks:
+      - food-delivery-network
+    restart: unless-stopped
+
+networks:
+  food-delivery-network:
+    external: true
