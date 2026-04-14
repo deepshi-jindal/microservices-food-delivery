@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Food Delivery System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .login-container h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: none;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header .title p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s ease;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: #f8f9fa;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-placed { background: #cce5ff; color: #004085; }
+        .badge-confirmed { background: #d4edda; color: #155724; }
+        .badge-preparing { background: #fff3cd; color: #856404; }
+        .badge-ready { background: #d1ecf1; color: #0c5460; }
+        .badge-picked { background: #e2e3e5; color: #383d41; }
+        .badge-delivered { background: #d4edda; color: #155724; }
+        .badge-cancelled { background: #f8d7da; color: #721c24; }
+        .badge-customer { background: #e7f3ff; color: #0056b3; }
+        .badge-admin { background: #ffe7e7; color: #c62828; }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <h1>🛡️ Admin Login</h1>
+        <div id="loginAlert"></div>
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" required placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="container">
+        <header>
+            <div class="title">
+                <h1>🛡️ Admin Dashboard</h1>
+                <p>Food Delivery System Management</p>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('overview')">Overview</button>
+            <button class="tab" onclick="switchTab('orders')">Orders</button>
+            <button class="tab" onclick="switchTab('users')">Users</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="tab-content active">
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <div class="number" id="totalOrders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <div class="number" id="totalUsers">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Orders</h3>
+                        <div class="number" id="activeOrders">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Revenue</h3>
+                        <div class="number" id="totalRevenue">$0</div>
+                    </div>
+                </div>
+
+                <h2 style="margin-bottom: 20px;">Quick Actions</h2>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="switchTab('orders')">View All Orders</button>
+                    <button class="btn btn-primary" onclick="switchTab('users')">Manage Users</button>
+                    <button class="btn btn-success" onclick="loadData()">Refresh Data</button>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="ordersTab" class="tab-content">
+                <div class="controls">
+                    <div class="search-box">
+                        <input type="text" id="orderSearch" placeholder="Search orders by ID, user, or status..."
+                               oninput="filterOrders()">
+                    </div>
+                    <button class="btn btn-success" onclick="loadOrders()">Refresh</button>
+                </div>
+
+                <div id="ordersAlert"></div>
+                <div id="ordersContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        Loading orders...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="usersTab" class="tab-content">
+                <div class="controls">
+                    <div class="search-box">
+                        <input type="text" id="userSearch" placeholder="Search users by name, email, or phone..."
+                               oninput="filterUsers()">
+                    </div>
+                    <button class="btn btn-success" onclick="loadUsers()">Refresh</button>
+                </div>
+
+                <div id="usersAlert"></div>
+                <div id="usersContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        Loading users...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="editUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit User</h2>
+            </div>
+            <div class="modal-body">
+                <div id="editUserAlert"></div>
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="editUserName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="editUserEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="editUserPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="editUserPassword" placeholder="Leave blank to keep current password">
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="editUserRole" style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                            <option value="CUSTOMER">Customer</option>
+                            <option value="ADMIN">Admin</option>
+                            <option value="DELIVERY_DRIVER">Delivery Driver</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="editUserStatus" style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                            <option value="ACTIVE">Active</option>
+                            <option value="INACTIVE">Inactive</option>
+                            <option value="SUSPENDED">Suspended</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="closeEditUserModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveUserChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <div id="editOrderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Order</h2>
+            </div>
+            <div class="modal-body">
+                <div id="editOrderAlert"></div>
+                <form id="editOrderForm">
+                    <input type="hidden" id="editOrderId">
+                    <div class="form-group">
+                        <label>Order Number</label>
+                        <input type="text" id="editOrderNumber" readonly style="background: #f0f0f0;">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="editOrderStatus" style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                            <option value="PLACED">Placed</option>
+                            <option value="CONFIRMED">Confirmed</option>
+                            <option value="PREPARING">Preparing</option>
+                            <option value="READY">Ready for Pickup</option>
+                            <option value="PICKED_UP">Picked Up</option>
+                            <option value="DELIVERED">Delivered</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Status</label>
+                        <select id="editOrderPaymentStatus" style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;">
+                            <option value="PENDING">Pending</option>
+                            <option value="PROCESSING">Processing</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="FAILED">Failed</option>
+                            <option value="REFUNDED">Refunded</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subtotal ($)</label>
+                        <input type="number" id="editOrderSubtotal" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Fee ($)</label>
+                        <input type="number" id="editOrderDeliveryFee" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Tax ($)</label>
+                        <input type="number" id="editOrderTax" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Amount ($)</label>
+                        <input type="number" id="editOrderTotalAmount" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Special Instructions</label>
+                        <textarea id="editOrderInstructions" rows="3" style="width: 100%; padding: 12px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem;"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="closeEditOrderModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveOrderChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const USER_SERVICE = 'http://localhost:8081';
+        const ORDER_SERVICE = 'http://localhost:8083';
+
+        // Data storage
+        let allOrders = [];
+        let allUsers = [];
+        let isLoggedIn = false;
+
+        // Initialize
+        window.onload = function() {
+            checkAuth();
+        };
+
+        // Check authentication
+        function checkAuth() {
+            const admin = localStorage.getItem('adminLoggedIn');
+            if (admin === 'true') {
+                isLoggedIn = true;
+                showDashboard();
+                loadData();
+            } else {
+                showLogin();
+            }
+        }
+
+        // Handle login
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (username === 'admin' && password === 'admin') {
+                localStorage.setItem('adminLoggedIn', 'true');
+                isLoggedIn = true;
+                showDashboard();
+                loadData();
+            } else {
+                document.getElementById('loginAlert').innerHTML =
+                    '<div class="alert alert-error">Invalid username or password</div>';
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('adminLoggedIn');
+                isLoggedIn = false;
+                showLogin();
+            }
+        }
+
+        // Show login page
+        function showLogin() {
+            document.getElementById('loginPage').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
+
+            // Load data for the tab
+            if (tabName === 'orders') {
+                loadOrders();
+            } else if (tabName === 'users') {
+                loadUsers();
+            }
+        }
+
+        // Load all data
+        async function loadData() {
+            await Promise.all([loadOrders(), loadUsers()]);
+            updateStats();
+        }
+
+        // Load orders
+        async function loadOrders() {
+            try {
+                const response = await fetch(`${ORDER_SERVICE}/orders`);
+                const result = await response.json();
+                allOrders = result.data || result || [];
+                displayOrders(allOrders);
+                updateStats();
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                document.getElementById('ordersContent').innerHTML =
+                    '<div class="alert alert-error">Failed to load orders. Please try again.</div>';
+            }
+        }
+
+        // Display orders
+        function displayOrders(orders) {
+            const container = document.getElementById('ordersContent');
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📦</div>
+                        <h3>No orders found</h3>
+                        <p>Orders will appear here once customers start placing them.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Order Number</th>
+                            <th>User ID</th>
+                            <th>Restaurant</th>
+                            <th>Items</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${orders.map(order => `
+                            <tr>
+                                <td><strong>#${order.id}</strong></td>
+                                <td>${order.orderNumber || 'N/A'}</td>
+                                <td>${order.userId}</td>
+                                <td>${order.restaurantId}</td>
+                                <td>${order.items ? order.items.length : 0}</td>
+                                <td><strong>$${order.totalAmount ? order.totalAmount.toFixed(2) : '0.00'}</strong></td>
+                                <td><span class="badge badge-${order.status.toLowerCase()}">${order.status}</span></td>
+                                <td>${order.createdAt ? new Date(order.createdAt).toLocaleString() : 'N/A'}</td>
+                                <td class="actions">
+                                    <button class="btn btn-warning" onclick='openEditOrderModal(${JSON.stringify(order).replace(/'/g, "&apos;")})'>Edit</button>
+                                    <button class="btn btn-danger" onclick="deleteOrder(${order.id})">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = tableHTML;
+        }
+
+        // Filter orders
+        function filterOrders() {
+            const searchTerm = document.getElementById('orderSearch').value.toLowerCase();
+            const filtered = allOrders.filter(order =>
+                order.id.toString().includes(searchTerm) ||
+                (order.orderNumber && order.orderNumber.toLowerCase().includes(searchTerm)) ||
+                order.userId.toString().includes(searchTerm) ||
+                order.status.toLowerCase().includes(searchTerm)
+            );
+            displayOrders(filtered);
+        }
+
+        // Delete order
+        async function deleteOrder(orderId) {
+            if (!confirm(`Are you sure you want to delete order #${orderId}? This action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${ORDER_SERVICE}/orders/${orderId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('ordersAlert', 'Order deleted successfully!', 'success');
+                    loadOrders();
+                } else {
+                    showAlert('ordersAlert', result.message || 'Failed to delete order', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting order:', error);
+                showAlert('ordersAlert', 'Error deleting order. Please try again.', 'error');
+            }
+        }
+
+        // Load users
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${USER_SERVICE}/users/all`);
+                const result = await response.json();
+                allUsers = result.data || result || [];
+                displayUsers(allUsers);
+                updateStats();
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersContent').innerHTML =
+                    '<div class="alert alert-error">Failed to load users. Please try again.</div>';
+            }
+        }
+
+        // Display users
+        function displayUsers(users) {
+            const container = document.getElementById('usersContent');
+
+            if (users.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">👥</div>
+                        <h3>No users found</h3>
+                        <p>Users will appear here once they register.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${users.map(user => `
+                            <tr>
+                                <td><strong>#${user.id}</strong></td>
+                                <td>${user.profile ? user.profile.name : 'N/A'}</td>
+                                <td>${user.email}</td>
+                                <td>${user.phone || 'N/A'}</td>
+                                <td><span class="badge badge-${user.role.toLowerCase()}">${user.role}</span></td>
+                                <td>${user.createdAt ? new Date(user.createdAt).toLocaleString() : 'N/A'}</td>
+                                <td class="actions">
+                                    <button class="btn btn-warning" onclick="openEditUserModal(${user.id})">Edit</button>
+                                    <button class="btn btn-danger" onclick="deleteUser(${user.id})">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = tableHTML;
+        }
+
+        // Filter users
+        function filterUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const filtered = allUsers.filter(user =>
+                user.id.toString().includes(searchTerm) ||
+                user.email.toLowerCase().includes(searchTerm) ||
+                (user.profile && user.profile.name.toLowerCase().includes(searchTerm)) ||
+                (user.phone && user.phone.includes(searchTerm)) ||
+                user.role.toLowerCase().includes(searchTerm)
+            );
+            displayUsers(filtered);
+        }
+
+        // Open edit user modal
+        async function openEditUserModal(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return;
+
+            document.getElementById('editUserId').value = user.id;
+            document.getElementById('editUserName').value = user.profile ? user.profile.name : '';
+            document.getElementById('editUserEmail').value = user.email;
+            document.getElementById('editUserPhone').value = user.phone || '';
+            document.getElementById('editUserPassword').value = ''; // Clear password field
+            document.getElementById('editUserRole').value = user.role;
+            document.getElementById('editUserStatus').value = user.status || 'ACTIVE';
+
+            document.getElementById('editUserModal').classList.add('active');
+        }
+
+        // Close edit user modal
+        function closeEditUserModal() {
+            document.getElementById('editUserModal').classList.remove('active');
+            document.getElementById('editUserAlert').innerHTML = '';
+        }
+
+        // Save user changes
+        async function saveUserChanges() {
+            const userId = document.getElementById('editUserId').value;
+            const name = document.getElementById('editUserName').value;
+            const email = document.getElementById('editUserEmail').value;
+            const phone = document.getElementById('editUserPhone').value;
+            const password = document.getElementById('editUserPassword').value;
+            const role = document.getElementById('editUserRole').value;
+            const status = document.getElementById('editUserStatus').value;
+
+            const updateData = {
+                name: name,
+                email: email,
+                phone: phone,
+                role: role,
+                status: status
+            };
+
+            // Only include password if it's not empty
+            if (password && password.trim() !== '') {
+                updateData.password = password;
+            }
+
+            try {
+                const response = await fetch(`${USER_SERVICE}/users/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updateData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    closeEditUserModal();
+                    showAlert('usersAlert', 'User updated successfully!', 'success');
+                    loadUsers();
+                } else {
+                    document.getElementById('editUserAlert').innerHTML =
+                        `<div class="alert alert-error">${result.message || 'Failed to update user'}</div>`;
+                }
+            } catch (error) {
+                console.error('Error updating user:', error);
+                document.getElementById('editUserAlert').innerHTML =
+                    '<div class="alert alert-error">Error updating user. Please try again.</div>';
+            }
+        }
+
+        // Delete user
+        async function deleteUser(userId) {
+            if (!confirm(`Are you sure you want to delete user #${userId}? This will also delete all their orders and data.`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${USER_SERVICE}/users/${userId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('usersAlert', 'User deleted successfully!', 'success');
+                    loadUsers();
+                } else {
+                    showAlert('usersAlert', result.message || 'Failed to delete user', 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                showAlert('usersAlert', 'Error deleting user. Please try again.', 'error');
+            }
+        }
+
+        // Open edit order modal
+        function openEditOrderModal(order) {
+            document.getElementById('editOrderId').value = order.id;
+            document.getElementById('editOrderNumber').value = order.orderNumber || '';
+            document.getElementById('editOrderStatus').value = order.status || 'PLACED';
+            document.getElementById('editOrderPaymentStatus').value = order.paymentStatus || 'PENDING';
+            document.getElementById('editOrderSubtotal').value = order.subtotal || 0;
+            document.getElementById('editOrderDeliveryFee').value = order.deliveryFee || 0;
+            document.getElementById('editOrderTax').value = order.tax || 0;
+            document.getElementById('editOrderTotalAmount').value = order.totalAmount || 0;
+            document.getElementById('editOrderInstructions').value = order.specialInstructions || '';
+
+            document.getElementById('editOrderModal').classList.add('active');
+        }
+
+        // Close edit order modal
+        function closeEditOrderModal() {
+            document.getElementById('editOrderModal').classList.remove('active');
+            document.getElementById('editOrderAlert').innerHTML = '';
+        }
+
+        // Save order changes
+        async function saveOrderChanges() {
+            const orderId = document.getElementById('editOrderId').value;
+            const status = document.getElementById('editOrderStatus').value;
+            const paymentStatus = document.getElementById('editOrderPaymentStatus').value;
+            const subtotal = parseFloat(document.getElementById('editOrderSubtotal').value);
+            const deliveryFee = parseFloat(document.getElementById('editOrderDeliveryFee').value);
+            const tax = parseFloat(document.getElementById('editOrderTax').value);
+            const totalAmount = parseFloat(document.getElementById('editOrderTotalAmount').value);
+            const specialInstructions = document.getElementById('editOrderInstructions').value;
+
+            try {
+                const response = await fetch(`${ORDER_SERVICE}/orders/${orderId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        status: status,
+                        paymentStatus: paymentStatus,
+                        subtotal: subtotal,
+                        deliveryFee: deliveryFee,
+                        tax: tax,
+                        totalAmount: totalAmount,
+                        specialInstructions: specialInstructions
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    closeEditOrderModal();
+                    showAlert('ordersAlert', 'Order updated successfully!', 'success');
+                    loadOrders();
+                } else {
+                    document.getElementById('editOrderAlert').innerHTML =
+                        `<div class="alert alert-error">${result.message || 'Failed to update order'}</div>`;
+                }
+            } catch (error) {
+                console.error('Error updating order:', error);
+                document.getElementById('editOrderAlert').innerHTML =
+                    '<div class="alert alert-error">Error updating order. Please try again.</div>';
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('totalOrders').textContent = allOrders.length;
+            document.getElementById('totalUsers').textContent = allUsers.length;
+
+            const activeStatuses = ['PLACED', 'CONFIRMED', 'PREPARING', 'READY', 'PICKED_UP'];
+            const activeOrderCount = allOrders.filter(o => activeStatuses.includes(o.status)).length;
+            document.getElementById('activeOrders').textContent = activeOrderCount;
+
+            const totalRevenue = allOrders.reduce((sum, order) => sum + (order.totalAmount || 0), 0);
+            document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
+        }
+
+        // Show alert
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
